@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#f5f7fb">
+	<meta name="description" content="Check job postings for common warning signs with JobShield AI.">
+	<title>JobShield AI | Job posting safety check</title>
+	<link rel="stylesheet" href="/styles.css">
+	<script src="/app.js" defer></script>
+</head>
+<body>
+	<header class="site-header">
+		<a class="brand" href="/" aria-label="JobShield AI home">
+			<span class="brand-mark" aria-hidden="true">
+				<svg viewBox="0 0 40 40" focusable="false">
+					<path d="M20 3.5 34 9v9.2c0 8.6-5.8 15.2-14 18.3C11.8 33.4 6 26.8 6 18.2V9l14-5.5Z"></path>
+					<path class="brand-check" d="m13.5 19.8 4.3 4.2 8.8-9"></path>
+				</svg>
+			</span>
+			<span class="brand-name">JobShield <span>AI</span></span>
+		</a>
+		<nav class="main-nav" aria-label="Main navigation">
+			<a href="#analyzer">Job checker</a>
+			<a href="#how-it-works">How it works</a>
+			<a href="#safety-note">Safety guide</a>
+		</nav>
+		<a class="header-link" href="#analyzer">Check a posting <span aria-hidden="true">&rarr;</span></a>
+	</header>
+
+	<main>
+		<section class="hero" aria-labelledby="hero-title">
+			<div class="hero-copy">
+				<p class="eyebrow"><span class="eyebrow-dot"></span> A smarter first check</p>
+				<h1 id="hero-title">A little caution can go a <span>long way.</span></h1>
+				<p class="hero-description">
+					Review a job description for common warning signs before you share your information or send money.
+				</p>
+				<div class="trust-note">
+					<span class="trust-icon" aria-hidden="true">&#10003;</span>
+					<span>Private by design. Your text is analyzed in this app and is not saved.</span>
+				</div>
+			</div>
+			<div class="hero-art" aria-hidden="true">
+				<div class="art-orbit orbit-one"></div>
+				<div class="art-orbit orbit-two"></div>
+				<div class="art-shield">
+					<svg viewBox="0 0 120 140" focusable="false">
+						<path d="M60 7 105 24v30c0 31-18 58-45 75C33 112 15 85 15 54V24L60 7Z"></path>
+						<path class="art-check" d="m39 67 14 14 29-31"></path>
+					</svg>
+				</div>
+				<div class="art-chip chip-top"><span></span> Listing checked</div>
+				<div class="art-chip chip-bottom"><strong>4</strong> signal categories</div>
+			</div>
+		</section>
+
+		<section class="workspace" id="analyzer" aria-labelledby="analyzer-title">
+			<div class="section-heading">
+				<div>
+					<p class="eyebrow">JOB POSTING CHECKER</p>
+					<h2 id="analyzer-title">What does the listing say?</h2>
+				</div>
+				<p class="section-hint"><span aria-hidden="true">&#9679;</span> Takes just a few seconds</p>
+			</div>
+
+			<div class="dashboard-grid">
+				<section class="card analyzer-card">
+					<form id="analysis-form">
+						<div class="field-heading">
+							<label for="job-description">Paste the job description</label>
+							<span class="field-optional">Up to 10,000 characters</span>
+						</div>
+						<textarea id="job-description" name="description" maxlength="10000" required
+							placeholder="Paste the job post here. Include details about the role, application process, and any fees or payments mentioned."
+							aria-describedby="input-help character-count"></textarea>
+						<div class="input-footer">
+							<p id="input-help">Personal details are not needed. Remove names, phone numbers, or email addresses before sharing.</p>
+							<span id="character-count" class="character-count">0 / 10,000</span>
+						</div>
+						<div id="form-error" class="form-error" role="alert" hidden></div>
+						<button class="primary-button" id="analyze-button" type="submit">
+							<span class="button-label">Analyze job posting</span>
+							<span class="button-arrow" aria-hidden="true">&rarr;</span>
+						</button>
+					</form>
+
+					<section id="results" class="results" aria-labelledby="results-title" aria-live="polite" hidden>
+						<div class="results-heading">
+							<div>
+								<p class="eyebrow">YOUR CHECK RESULTS</p>
+								<h3 id="results-title">Warning signs to review</h3>
+							</div>
+							<button type="button" class="text-button" id="clear-results">Clear results</button>
+						</div>
+						<div class="score-panel">
+							<div class="score-gauge" id="score-gauge" role="img" aria-label="Risk score">
+								<div class="score-gauge-inner">
+									<strong id="risk-score">0</strong>
+									<span>out of 100</span>
+								</div>
+							</div>
+							<div class="score-copy">
+								<span class="risk-badge" id="risk-level">No signals</span>
+								<p id="result-summary"></p>
+							</div>
+						</div>
+						<div class="indicator-area">
+							<h4>Suspicious indicators</h4>
+							<ul id="indicator-list" class="indicator-list"></ul>
+						</div>
+						<p class="disclaimer" id="result-notice"></p>
+					</section>
+				</section>
+
+				<aside class="side-column">
+					<section class="card how-card" id="how-it-works">
+						<div class="side-icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" focusable="false">
+								<path d="M12 3a7 7 0 0 0-4.2 12.6c.8.6 1.2 1.3 1.2 2.4h6c0-1.1.4-1.8 1.2-2.4A7 7 0 0 0 12 3Z"></path>
+								<path d="M9 21h6m-5.5-3h5"></path>
+							</svg>
+						</div>
+						<p class="eyebrow">HOW IT WORKS</p>
+						<h3>Clear signals, not guesswork.</h3>
+						<p class="side-description">JobShield checks for a few common patterns that deserve a closer look.</p>
+						<ul class="signal-list">
+							<li><span class="signal-number">01</span> Registration or application fees</li>
+							<li><span class="signal-number">02</span> Upfront payments or deposits</li>
+							<li><span class="signal-number">03</span> Guaranteed job promises</li>
+							<li><span class="signal-number">04</span> High-pressure hiring language</li>
+						</ul>
+					</section>
+
+					<section class="safety-card" id="safety-note">
+						<div class="safety-icon" aria-hidden="true">i</div>
+						<div>
+							<h3>Use your judgment</h3>
+							<p>A score highlights wording to review. It does not confirm whether an employer or job is legitimate.</p>
+							<a href="https://consumer.ftc.gov/articles/job-scams" target="_blank" rel="noopener noreferrer">
+								Read job-scam safety tips <span aria-hidden="true">&nearr;</span>
+							</a>
+						</div>
+					</section>
+				</aside>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<a class="brand footer-brand" href="/" aria-label="JobShield AI home">
+			<span class="brand-mark" aria-hidden="true">
+				<svg viewBox="0 0 40 40" focusable="false">
+					<path d="M20 3.5 34 9v9.2c0 8.6-5.8 15.2-14 18.3C11.8 33.4 6 26.8 6 18.2V9l14-5.5Z"></path>
+					<path class="brand-check" d="m13.5 19.8 4.3 4.2 8.8-9"></path>
+				</svg>
+			</span>
+			<span class="brand-name">JobShield <span>AI</span></span>
+		</a>
+		<p>Stay curious. Verify before you trust.</p>
+		<span class="footer-caption">A practical first check for job seekers</span>
+	</footer>
+</body>
+</html>
